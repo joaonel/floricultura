@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #19633D;
+  --color-primary-dark: #12492D;
+
+  --color-gold: #D4A63D;
+  --color-gold-dark: #B88A28;
+
+  --color-background: #F8F9F6;
+  --color-surface: #FFFFFF;
+
+  --color-text-primary: #242424;
+  --color-text-secondary: #777777;
+
+  --color-disabled: #E5E5E5;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
