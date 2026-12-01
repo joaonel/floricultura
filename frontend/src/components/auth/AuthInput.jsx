@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 
@@ -11,6 +10,7 @@ function AuthInput({
   placeholder,
   error,
   required = false,
+  ...props
 }) {
   const [mostrarSenha, setMostrarSenha] = useState(false);
 
@@ -39,6 +39,7 @@ function AuthInput({
         </label>
 
         <input
+          {...props}
           id={name}
           name={name}
           type={campoSenha && mostrarSenha ? "text" : type}
