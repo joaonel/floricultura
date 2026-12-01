@@ -54,3 +54,46 @@ export function excluirProduto(id) {
 
   salvarProdutos(atualizados);
 }
+
+export function baixarEstoque(itens) {
+  const produtos = listarProdutos();
+
+  // Verifica a disponibilidade de todos os itens
+  const compraValida = itens.every((item) => {
+    const produto = produtos.find(
+      (p) => p.id === item.id
+    );
+
+    return (
+      produto &&
+      Number.isInteger(item.quantidade) &&
+      item.quantidade > 0 &&
+      produto.estoque >= item.quantidade &&
+      produto.preco === item.preco
+    );
+  });
+
+  if (!compraValida || itens.length === 0) {
+    return false;
+  }
+
+  // Desconta as quantidades compradas
+  const produtosAtualizados = produtos.map((produto) => {
+    const itemComprado = itens.find(
+      (item) => item.id === produto.id
+    );
+
+    if (!itemComprado) {
+      return produto;
+    }
+
+    return {
+      ...produto,
+      estoque: produto.estoque - itemComprado.quantidade,
+    };
+  });
+
+  salvarProdutos(produtosAtualizados);
+
+  return true;
+}
