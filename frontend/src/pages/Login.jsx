@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { entrar } from "../services/authService";
 
 import AuthLayout from "../layouts/AuthLayout";
 import AuthInput from "../components/auth/AuthInput";
@@ -16,14 +17,18 @@ function Login() {
   const emailValido = validarEmail(email);
   const formularioValido = emailValido && senha.length > 0;
 
-  function handleSubmit(event) {
-    event.preventDefault();
+async function handleSubmit(event) {
+  event.preventDefault();
 
-    if (!formularioValido) return;
+  if (!formularioValido) return;
 
-    // Integração com o microserviço futuramente
-    setMensagem("Formulário validado. Autenticação ainda não integrada.");
+  try {
+    const resposta = await entrar(email, senha);
+    setMensagem(`Bem-vindo(a), ${resposta.nome}!`);
+  } catch (erro) {
+    setMensagem(erro.message);
   }
+}
 
   return (
     <AuthLayout>

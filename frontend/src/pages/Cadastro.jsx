@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import AuthLayout from "../layouts/AuthLayout";
 import AuthInput from "../components/auth/AuthInput";
 import AuthButton from "../components/auth/AuthButton";
-
+import { cadastrar } from "../services/authService";
 import {
   validarNome,
   validarEmail,
@@ -49,14 +49,18 @@ function Cadastro() {
     senhaValida &&
     confirmacaoValida;
 
-  function handleSubmit(event) {
-    event.preventDefault();
+async function handleSubmit(event) {
+  event.preventDefault();
 
-    if (!formularioValido) return;
+  if (!formularioValido) return;
 
-    // Integração com o microserviço futuramente
-    setMensagem("Dados validados. Cadastro ainda não integrado.");
+  try {
+    const resposta = await cadastrar(dados.nome, dados.email, dados.senha);
+    setMensagem(resposta.mensagem);
+  } catch (erro) {
+    setMensagem(erro.message);
   }
+}
 
   return (
     <AuthLayout>
