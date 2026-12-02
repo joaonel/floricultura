@@ -1,7 +1,7 @@
-
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { entrar } from "../services/authService";
+import { salvarSessao, rotaInicial } from "../services/sessao";
 
 import AuthLayout from "../layouts/AuthLayout";
 import AuthInput from "../components/auth/AuthInput";
@@ -10,6 +10,8 @@ import AuthButton from "../components/auth/AuthButton";
 import { validarEmail } from "../utils/validacoes";
 
 function Login() {
+  const navigate = useNavigate();
+
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [mensagem, setMensagem] = useState("");
@@ -17,18 +19,25 @@ function Login() {
   const emailValido = validarEmail(email);
   const formularioValido = emailValido && senha.length > 0;
 
-async function handleSubmit(event) {
-  event.preventDefault();
+  async function handleSubmit(event) {
+    event.preventDefault();
 
-  if (!formularioValido) return;
+    if (!formularioValido) return;
 
-  try {
-    const resposta = await entrar(email, senha);
-    setMensagem(`Bem-vindo(a), ${resposta.nome}!`);
-  } catch (erro) {
-    setMensagem(erro.message);
+    try {
+      const resposta = await entrar(email, senha);
+
+      salvarSessao({
+        id: resposta.id,
+        nome: resposta.nome,
+        perfil: resposta.perfil,
+      });
+
+      navigate(rotaInicial(resposta.perfil), { replace: true });
+    } catch (erro) {
+      setMensagem(erro.message);
+    }
   }
-}
 
   return (
     <AuthLayout>

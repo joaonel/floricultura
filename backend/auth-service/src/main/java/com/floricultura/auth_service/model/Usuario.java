@@ -19,6 +19,11 @@ public class Usuario {
     @Column(nullable = false)
     private String senhaHash;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20,
+            columnDefinition = "varchar(20) not null default 'USUARIO'")
+    private Perfil perfil = Perfil.USUARIO;
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
@@ -30,4 +35,7 @@ public class Usuario {
 
     public String getSenhaHash() { return senhaHash; }
     public void setSenhaHash(String senhaHash) { this.senhaHash = senhaHash; }
+
+    public Perfil getPerfil() { return perfil; }
+    public void setPerfil(Perfil perfil) { this.perfil = perfil; }
 }

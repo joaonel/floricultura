@@ -57,6 +57,8 @@ public class AuthController {
 
         return ResponseEntity.ok(Map.of(
                 "mensagem", "Login realizado com sucesso.",
-                "nome", usuario.get().getNome()));
+                "id", usuario.get().getId(),
+                "nome", usuario.get().getNome(),
+                "perfil", usuario.get().getPerfil().name()));
     }
 }
