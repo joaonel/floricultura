@@ -1,4 +1,5 @@
-const API = "http://localhost:8080/api/auth";
+const API = import.meta.env.VITE_AUTH_API_URL
+  || "http://localhost:8080/api/auth";
 
 async function post(rota, corpo) {
   const resposta = await fetch(`${API}/${rota}`, {

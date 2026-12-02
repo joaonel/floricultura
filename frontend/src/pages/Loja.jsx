@@ -14,7 +14,8 @@ import ProdutoCard from "../components/loja/ProdutoCard";
 import { listarProdutos } from "../services/produtoService";
 
 function Loja() {
-  const [produtos, setProdutos] = useState(listarProdutos);
+  const [produtos, setProdutos] = useState([]);
+  const [erro, setErro] = useState("");
   const [busca, setBusca] = useState("");
   const [categoria, setCategoria] = useState("Todas");
 
@@ -26,15 +27,9 @@ function Loja() {
   ];
 
   useEffect(() => {
-    function atualizarProdutos() {
-      setProdutos(listarProdutos());
-    }
-
-    window.addEventListener("storage", atualizarProdutos);
-
-    return () => {
-      window.removeEventListener("storage", atualizarProdutos);
-    };
+    listarProdutos()
+      .then(setProdutos)
+      .catch((erro) => setErro(erro.message));
   }, []);
 
   const produtosFiltrados = produtos.filter((produto) => {
@@ -58,6 +53,15 @@ function Loja() {
 
   return (
     <MainLayout>
+
+      {erro && (
+        <div
+          role="alert"
+          className="mb-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+        >
+          {erro}
+        </div>
+      )}
 
       {/* Banner principal */}
       <section className="relative overflow-hidden rounded-2xl bg-green-100 px-8 sm:px-14 py-12 sm:py-16 mb-10">

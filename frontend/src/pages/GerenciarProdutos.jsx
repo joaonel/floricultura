@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Package,
   PackageCheck,
@@ -21,7 +21,7 @@ import {
 } from "../services/produtoService";
 
 function GerenciarProdutos() {
-  const [produtos, setProdutos] = useState(listarProdutos);
+  const [produtos, setProdutos] = useState([]);
 
   const [busca, setBusca] = useState("");
   const [categoria, setCategoria] = useState("Todas");
@@ -31,6 +31,14 @@ function GerenciarProdutos() {
   const [produtoExcluindo, setProdutoExcluindo] = useState(null);
 
   const [mensagem, setMensagem] = useState("");
+
+  const [erro, setErro] = useState("");
+
+  useEffect(() => {
+    listarProdutos()
+      .then(setProdutos)
+      .catch((erro) => setErro(erro.message));
+  }, []);
 
   const produtosFiltrados = produtos.filter((produto) => {
     const correspondeBusca = produto.nome
@@ -92,30 +100,44 @@ function GerenciarProdutos() {
     setProdutoEditando(null);
   }
 
-  function handleSalvar(dados) {
+async function handleSalvar(dados) {
+  setErro("");
+  setMensagem("");
+
+  try {
     if (produtoEditando) {
-      atualizarProduto(produtoEditando.id, dados);
+      await atualizarProduto(produtoEditando.id, dados);
 
       setMensagem("Produto atualizado com sucesso!");
     } else {
-      adicionarProduto(dados);
+      await adicionarProduto(dados);
 
       setMensagem("Produto cadastrado com sucesso!");
     }
 
-    setProdutos(listarProdutos());
+    setProdutos(await listarProdutos());
     fecharModal();
+  } catch (erro) {
+    setErro(erro.message);
   }
+}
 
-  function confirmarExclusao() {
-    if (!produtoExcluindo) return;
+async function confirmarExclusao() {
+  if (!produtoExcluindo) return;
 
-    excluirProduto(produtoExcluindo.id);
+  setErro("");
+  setMensagem("");
 
-    setProdutos(listarProdutos());
+  try {
+    await excluirProduto(produtoExcluindo.id);
+
+    setProdutos(await listarProdutos());
     setProdutoExcluindo(null);
     setMensagem("Produto excluído com sucesso!");
+  } catch (erro) {
+    setErro(erro.message);
   }
+}
 
   return (
     <AdminLayout>
@@ -160,6 +182,16 @@ function GerenciarProdutos() {
       </div>
 
       {/* Mensagens */}
+
+      {erro && (
+        <div
+          role="alert"
+          className="mb-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+        >
+          {erro}
+        </div>
+      )}
+
       {mensagem && (
         <div
           role="status"

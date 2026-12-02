@@ -1,0 +1,19 @@
+# Node.js
+node_modules/
+dist/
+
+# Java / Maven
+target/
+*.class
+
+# Variaveis de ambiente
+.env
+.env.*
+!.env.example
+
+# IDEs
+.vscode/
+.idea/
+
+# Logs
+*.log

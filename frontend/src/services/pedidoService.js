@@ -1,4 +1,5 @@
-const API = "http://localhost:8082/api/pedidos";
+const API = import.meta.env.VITE_PEDIDO_API_URL
+  || "http://localhost:8082/api/pedidos";
 
 async function requisicao(url, opcoes = {}) {
   let resposta;
