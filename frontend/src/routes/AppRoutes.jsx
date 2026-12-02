@@ -6,11 +6,17 @@ import Login from "../pages/Login";
 import Cadastro from "../pages/Cadastro";
 import RecuperarSenha from "../pages/RecuperarSenha";
 import GerenciarProdutos from "../pages/GerenciarProdutos";
+<<<<<<< HEAD
 import AdminPedidos from "../pages/AdminPedidos";
 import Loja from "../pages/Loja";
 import Checkout from "../pages/Checkout";
 import Pagamento from "../pages/Pagamento";
 import MeusPedidos from "../pages/MeusPedidos";
+=======
+import Loja from "../pages/Loja";
+import Checkout from "../pages/Checkout";
+import Pagamento from "../pages/Pagamento";
+>>>>>>> origin/main
 
 function AppRoutes() {
   return (
@@ -27,6 +33,7 @@ function AppRoutes() {
         element={<RecuperarSenha />}
       />
 
+<<<<<<< HEAD
       {/* Área do administrador */}
       <Route
         path="/admin/produtos"
@@ -82,6 +89,18 @@ function AppRoutes() {
           </RotaProtegida>
         }
       />
+=======
+      <Route
+        path="/admin/produtos"
+        element={<GerenciarProdutos />}
+      />
+
+      <Route path="/loja" element={<Loja />} />
+
+      <Route path="/checkout" element={<Checkout />} />
+
+      <Route path="/pagamento" element={<Pagamento />} />
+>>>>>>> origin/main
 
       <Route path="*" element={<Navigate to="/login" replace />} />
 
