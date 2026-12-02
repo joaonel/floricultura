@@ -21,13 +21,29 @@ import ResumoPedido from "../components/loja/ResumoPedido";
 import AuthButton from "../components/auth/AuthButton";
 
 import { useCarrinho } from "../contexts/CarrinhoContext";
+<<<<<<< HEAD
+import { criarPedido } from "../services/pedidoService";
+import { obterSessao } from "../services/sessao";
+=======
 import { baixarEstoque } from "../services/produtoService";
+>>>>>>> origin/main
 
 function Pagamento() {
   const location = useLocation();
 
   const {
     itens,
+<<<<<<< HEAD
+    limparCarrinho,
+  } = useCarrinho();
+
+  const sessao = obterSessao();
+
+  const [metodo, setMetodo] = useState("");
+  const [pedido, setPedido] = useState(null);
+  const [erro, setErro] = useState("");
+  const [enviando, setEnviando] = useState(false);
+=======
     valorTotal,
     limparCarrinho,
   } = useCarrinho();
@@ -35,6 +51,7 @@ function Pagamento() {
   const [metodo, setMetodo] = useState("");
   const [pedido, setPedido] = useState(null);
   const [erro, setErro] = useState("");
+>>>>>>> origin/main
 
   const dadosCheckout = location.state;
 
@@ -47,6 +64,15 @@ function Pagamento() {
     });
   }
 
+<<<<<<< HEAD
+  async function confirmarPagamento() {
+    if (!metodo || itens.length === 0 || !dadosCheckout || enviando) {
+      return;
+    }
+
+    if (!sessao?.id) {
+      setErro("Não foi possível identificar sua conta. Saia e entre novamente.");
+=======
   function confirmarPagamento() {
     if (!metodo || itens.length === 0 || !dadosCheckout) {
       return;
@@ -58,10 +84,46 @@ function Pagamento() {
       setErro(
         "Algum produto teve seu preço ou estoque alterado. Revise os itens do carrinho antes de continuar."
       );
+>>>>>>> origin/main
 
       return;
     }
 
+<<<<<<< HEAD
+    setEnviando(true);
+    setErro("");
+
+    try {
+      // O servidor confere preços e estoque, calcula o total e registra o pedido
+      const criado = await criarPedido({
+        usuarioId: sessao.id,
+        clienteNome: sessao.nome,
+        recebimento: dadosCheckout.recebimento,
+        endereco:
+          dadosCheckout.recebimento === "entrega"
+            ? dadosCheckout.endereco
+            : null,
+        metodo,
+        itens: itens.map(({ id, quantidade }) => ({
+          produtoId: id,
+          quantidade,
+        })),
+      });
+
+      setPedido({
+        id: criado.id,
+        metodo: criado.metodo,
+        total: criado.total,
+        recebimento: criado.recebimento,
+      });
+
+      limparCarrinho();
+    } catch (e) {
+      setErro(e.message);
+    } finally {
+      setEnviando(false);
+    }
+=======
     const novoPedido = {
       id: crypto.randomUUID().slice(0, 8).toUpperCase(),
       metodo,
@@ -71,6 +133,7 @@ function Pagamento() {
 
     setPedido(novoPedido);
     limparCarrinho();
+>>>>>>> origin/main
   }
 
 
@@ -163,6 +226,16 @@ function Pagamento() {
             Voltar para a loja
           </Link>
 
+<<<<<<< HEAD
+          <Link
+            to="/meus-pedidos"
+            className="block mt-3 border border-primary text-primary hover:bg-green-50 rounded-md py-3 text-sm font-semibold"
+          >
+            Ver meus pedidos
+          </Link>
+
+=======
+>>>>>>> origin/main
         </div>
 
       </MainLayout>
@@ -371,7 +444,11 @@ function Pagamento() {
 
           <AuthButton
             type="button"
+<<<<<<< HEAD
+            disabled={!metodo || enviando}
+=======
             disabled={!metodo}
+>>>>>>> origin/main
             onClick={confirmarPagamento}
           >
 
