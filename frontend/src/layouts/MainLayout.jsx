@@ -8,7 +8,6 @@ import {
 
 import logo from "../assets/logo.png";
 import { useCarrinho } from "../contexts/CarrinhoContext";
-<<<<<<< HEAD
 import { encerrarSessao, obterSessao } from "../services/sessao";
 
 function MainLayout({ children }) {
@@ -20,11 +19,6 @@ function MainLayout({ children }) {
     encerrarSessao();
     limparCarrinho();
   }
-=======
-
-function MainLayout({ children }) {
-  const { quantidadeTotal } = useCarrinho();
->>>>>>> origin/main
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -55,11 +49,7 @@ function MainLayout({ children }) {
 
             <div className="hidden sm:flex items-center gap-2">
               <CircleUserRound size={23} />
-<<<<<<< HEAD
               <span className="text-sm">{nomeUsuario}</span>
-=======
-              <span className="text-sm">Cliente</span>
->>>>>>> origin/main
             </div>
 
             <Link
@@ -76,10 +66,7 @@ function MainLayout({ children }) {
 
             <Link
               to="/login"
-<<<<<<< HEAD
               onClick={sair}
-=======
->>>>>>> origin/main
               className="flex items-center gap-2 hover:text-gold transition-colors"
               aria-label="Sair"
             >
@@ -111,7 +98,6 @@ function MainLayout({ children }) {
             Meu carrinho
           </Link>
 
-<<<<<<< HEAD
           <Link
             to="/meus-pedidos"
             className="py-4 text-sm font-medium text-primary hover:text-primary-dark"
@@ -119,8 +105,6 @@ function MainLayout({ children }) {
             Meus pedidos
           </Link>
 
-=======
->>>>>>> origin/main
         </div>
       </nav>
 
