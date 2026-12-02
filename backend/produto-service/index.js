@@ -19,6 +19,10 @@ const config = {
   user: process.env.DB_USER || "root",
   password: process.env.DB_PASSWORD,
   decimalNumbers: true,
+
+  ssl: process.env.DB_SSL === "true"
+    ? { rejectUnauthorized: false }
+    : undefined,
 };
 
 let db;
